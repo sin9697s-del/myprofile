@@ -1,92 +1,77 @@
 <!DOCTYPE html>
 <html lang="ko">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>나의 소개 페이지입니다</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, "Noto Sans KR", sans-serif;
-      background: #f5f5f5;
-      color: #222;
-      line-height: 1.7;
-    }
-
-    .container {
-      max-width: 760px;
-      margin: 60px auto;
-      padding: 40px;
-      background: white;
-      border-radius: 20px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-      text-align: center;
-    }
-
-    .profile {
-      width: 180px;
-      height: 180px;
-      object-fit: cover;
-      border-radius: 50%;
-      margin-bottom: 20px;
-    }
-
-    h1 {
-      margin-bottom: 10px;
-    }
-
-    .intro {
-      font-size: 18px;
-    }
-
-    .section {
-      margin-top: 35px;
-      padding-top: 25px;
-      border-top: 1px solid #ddd;
-    }
-
-    .tags span {
-      display: inline-block;
-      margin: 5px;
-      padding: 8px 14px;
-      background: #eee;
-      border-radius: 20px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자기소개</title>
+    <!-- 폰트 적용: 구글 폰트 Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS 불러오기 (단일 파일 스타일링을 위해 CDN 사용) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 커스텀 스타일 설정 (Tailwind 확장 및 기본 스타일) -->
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f8fafc; /* Tailwind slate-50 */
+            color: #334155; /* Tailwind slate-700 */
+        }
+        
+        /* 프로필 이미지 컨테이너 부드러운 그림자 효과 */
+        .profile-card {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* 이미지 플레이스홀더 스타일 (실제 이미지 없을 때 표시용) */
+        .img-placeholder {
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+        }
+    </style>
 </head>
+<body class="min-h-screen flex items-center justify-center p-4">
 
-<body>
-  <main class="container">
-    <!-- profile.jpg 파일을 index.html과 같은 폴더에 넣으세요 -->
-    <img class="profile" src="mypoto.png" alt="프로필 이미지">
+    <!-- 프로필 내용을 담는 중앙 카드 -->
+    <main class="profile-card bg-white rounded-2xl w-full max-w-md p-8 text-center flex flex-col items-center">
+        
+        <!-- 1. 프로필 사진 -->
+        <!-- 이미지가 없을 경우를 대비한 둥근 프로필 영역. 실제 이미지 경로를 src에 넣어주세요. -->
+        <div class="w-32 h-32 rounded-full overflow-hidden mb-6 border-4 border-slate-50 flex-shrink-0 mx-auto bg-slate-200">
+            <!-- 실제 이미지를 사용하려면 아래 주석을 해제하고 src 경로를 수정하세요 -->
+            <!-- <img src="your-profile-image.jpg" alt="프로필 사진" class="w-full h-full object-cover"> -->
+            
+            <!-- 플레이스홀더 이미지 (실제 이미지 적용 시 삭제 가능) -->
+            <img src="https://placehold.co/400x400/e2e8f0/64748b?text=Photo" alt="프로필 사진 자리" class="w-full h-full object-cover">
+        </div>
 
-    <!-- 아래 내용을 나의 정보로 수정하세요 -->
-    <h1>안녕하세요. 저는 박신일입니다.</h1>
-    <p class="intro">
-      오랫동안 공직에서 근무했습니다.<br>
-      요즘에는 여행과 사진 촬영을 즐기고 있습니다.<br>
-      앞으로 AI를 활용해 새로운 것을 만들어보고 싶습니다.
-    </p>
+        <!-- 2. 이름 -->
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-2">박신일</h1>
 
-    <section class="section">
-      <h2>제가 좋아하는 것</h2>
-      <div class="tags">
-        <span>여행</span>
-        <span>사진</span>
-        <span>독서</span>
-      </div>
-    </section>
+        <!-- 3. 한 줄 소개 -->
+        <h2 class="text-base sm:text-lg font-medium text-blue-600 mb-6 pb-4 border-b border-slate-100 w-full">
+            자유로운 영혼
+        </h2>
 
-    <section class="section">
-      <h2>앞으로 해보고 싶은 일</h2>
-      <p>AI를 배우고 활용하면서 새로운 취미와 활동에 도전하고 싶습니다.</p>
-    </section>
-  </main>
+        <!-- 4. 짧은 자기소개 (3~4줄 분량) -->
+        <div class="text-slate-600 text-sm sm:text-base leading-relaxed space-y-2">
+            <p>
+                자유롭게 새로운 세계 탐험을 좋아하는 여행자
+            </p>
+        </div>
+
+    </main>
+
 </body>
-
 </html>
